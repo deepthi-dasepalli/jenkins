@@ -11,11 +11,11 @@
     <distributionManagement>
         <repository>
             <id>cicd</id>
-            <url>http://<your-ec2-public-ip>:8081/repository/cicd/</url>
+            <url>http://16.112.44.128 :8081/repository/cicd/</url>
         </repository>
         <snapshotRepository>
             <id>cicd</id>
-            <url>http://<your-ec2-public-ip>:8081/repository/cicd/</url>
+            <url>http://16.112.44.128 :8081/repository/cicd/</url>
         </snapshotRepository>
     </distributionManagement>
 </project>
