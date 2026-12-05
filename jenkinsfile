@@ -31,7 +31,7 @@ pipeline {
                           -Dpackaging=jar \
                           -Dfile=target/*.jar \
                           -DrepositoryId=cicd \
-                          -Durl=http://16.112.44.128 :8081/repository/cicd/ \
+                          -Durl=http://127.0.0.1:8081/repository/cicd/ \
                           -Dusername=$NEXUS_USER \
                           -Dpassword=$NEXUS_PASS
                     '''
