@@ -1,26 +1,4 @@
-pipeline {
-    agent any
-
-    tools {
-        maven 'maven-3'
-    }
-
-    stages {
-        stage('Build') {
-            steps {
-                sh 'mvn clean package'
-            }
-        }
-
-        stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('sonarqube') {
-                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=cicd-demo'
-                }
-            }
-        }
-
-        stage('Deploy to Nexus') {
+stage('Deploy to Nexus') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'nexus-creds', usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {
                     sh '''
@@ -30,13 +8,11 @@ pipeline {
                           -Dversion=1.0.0-SNAPSHOT \
                           -Dpackaging=jar \
                           -Dfile=target/cicd-demo-1.0.0-SNAPSHOT.jar \
-                          -DrepositoryId=cicd \
-                          -Durl=http://127.0.0.1:8081/repository/cicd/ \
+                          -DrepositoryId=cicd-mixed \
+                          -Durl=http://127.0.0.1:8081/repository/cicd-mixed/ \
                           -Dusername=$NEXUS_USER \
                           -Dpassword=$NEXUS_PASS
                     '''
                 }
             }
         }
-    }
-}
